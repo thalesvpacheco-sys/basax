@@ -1,5 +1,5 @@
 :root{
-  --pet:#253438; --gra:#1B2326; --pet2:#3B4F54; --green:#22A563; --green-d:#1B8A51;
+  --pet:#253438; --gra:#1B2326; --pet2:#3B4F54; --green:#22A563; --green-d:#177A47;
   --cl:#E5EAEA; --off:#F3F5F4; --line:#D3DADA; --cm:#89979A; --tx:#526569; --txd:#C9D3D3; --txd2:#9FB0B2;
   --wrap:1200px; --r:4px;
   --mono:'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
@@ -209,7 +209,6 @@ body.detail .svc-page{display:block}
 footer{background:var(--pet);color:var(--txd)}
 footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:48px;padding:80px 0 56px}
 footer .logo{height:44px;margin-bottom:22px}
-footer h4{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--txd2);font-weight:500;margin-bottom:18px}
 footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px}
 footer a:hover{color:#fff}
 footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:24px 0;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--txd2);flex-wrap:wrap}
@@ -445,3 +444,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 .skip-link:focus{top:12px}
 main:focus,#sp-title:focus{outline:none}
 form.q input:focus-visible,form.q select:focus-visible,form.q textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* ---- ajustes 30/11/2026 (SEO e acessibilidade) ---- */
+/* título do rodapé agora é h2: neutraliza os estilos globais de h2 */
+footer .f-h{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--txd2);font-weight:500;line-height:1.6;margin:0 0 18px}
+/* o kicker do hero passou para dentro do H1 (palavra-chave local no título); mantém o mesmo visual de antes */
+.hero h1 .kicker{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:0;line-height:1.6;color:var(--txd2);margin-bottom:28px;text-wrap:initial}

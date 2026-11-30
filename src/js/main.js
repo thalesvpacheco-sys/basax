@@ -1,6 +1,6 @@
 import { SERVICES } from './services.js';
 
-const WHATSAPP = '5562981214963';
+const WHATSAPP = '5562999026162';
 
 /* ------------------------------------------------------------ header + menu mobile */
 function initHeader() {
@@ -109,9 +109,12 @@ function initScenes() {
     catch { return false; }
   })();
   if (!hasWebGL) return; // mantém os fallbacks em SVG
-  import('./scene3d.js')
+  // Carrega o Three.js só depois do load e com o navegador ocioso: o texto e os botões ficam utilizáveis antes
+  const start = () => import('./scene3d.js')
     .then(({ initHeroScene, initObraScene }) => { initHeroScene(); initObraScene(); })
     .catch((err) => console.warn('[basax] cenas 3D indisponíveis', err));
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
 
 /* ------------------------------------------------------------ boot */

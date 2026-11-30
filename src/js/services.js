@@ -40,7 +40,7 @@ export const SERVICES = {
   },
   "retrofit": {
     "path": "/pintura-predial/",
-    "seoTitle": "Retrofit e pintura de fachadas prediais em Goiânia",
+    "seoTitle": "Retrofit e pintura de fachadas em Goiânia",
     "description": "Retrofit de fachadas e pintura predial em Goiânia: tratamento de fissuras e infiltrações, texturas, pastilhas, ACM e pele de vidro, conforme as normas técnicas.",
     "title": "Retrofit de fachadas",
     "icon": "retrofit",
@@ -168,7 +168,7 @@ export const SERVICES = {
   },
   "residenciais": {
     "path": "/servicos/residencial/",
-    "seoTitle": "Construção e reforma residencial em Goiânia",
+    "seoTitle": "Construção e reforma de casas em Goiânia",
     "description": "Construção de casas de médio e alto padrão e reforma de casas e apartamentos em Goiânia, da infraestrutura ao acabamento, fiel ao projeto.",
     "title": "Obras residenciais",
     "icon": "residencial",
