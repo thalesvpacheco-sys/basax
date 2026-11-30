@@ -63,7 +63,7 @@ hPanel → **Avançado → Git** → mesmo repositório, branch `hostinger`, dir
 
 Para criar ou editar um serviço: altere `src/js/services.js` (`path`, `seoTitle`, `description` e o conteúdo). O build gera a página e atualiza o sitemap.
 
-- **Google Tag Manager**: contêiner `GTM-WCB9S6NS` no `<head>` (snippet oficial + função `gtag`) e o `noscript` logo depois do `<body>`, em `index.html` (e, por consequência, nas páginas de serviço), `public/404.html` e `public/politica-de-privacidade/index.html`. As tags (GA4, conversões) são configuradas no próprio GTM.
+- **Google Tag Manager**: contêiner `GTM-W8F6KWKJ` no `<head>`, com o snippet atual do Google (`<script async src=".../gtm.js?id=...">` + função `gtag`, numa parte só, sem `noscript`), em `index.html` (e, por consequência, nas páginas de serviço), `public/404.html` e `public/politica-de-privacidade/index.html`. Substituiu o `GTM-WCB9S6NS` em 30/11/2026, a pedido da gestora de mídia (contêiner antigo inválido). As tags (GA4, conversões) são configuradas no próprio GTM.
 - **Contato**: WhatsApp e telefone (62) 99902-6162 (`5562999026162`), em `index.html`, `src/js/main.js` (constante `WHATSAPP`), `public/404.html` e na política de privacidade.
 - Auditoria de SEO de 30/11/2026: `docs/SEO_AUDITORIA_2026-11-30.md`.
 
