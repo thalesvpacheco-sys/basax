@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# Um deploy por vez: o próximo espera o anterior terminar de publicar as branches.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,13 +39,30 @@ jobs:
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" hostinger
 
       # Mesmo build na branch "hostgator", com o .cpanel.yml na raiz.
-      # No cPanel: Git Version Control → clonar este repositório na branch "hostgator" → Deploy HEAD Commit.
+      # No cPanel: Git Version Control → repositório "basax" → Pull or Deploy → Update from Remote → Deploy HEAD Commit.
+      # O "Update from Remote" do cPanel só avança a branch (fast-forward) e recusa histórico reescrito.
+      # Por isso cada deploy entra como commit novo por cima do anterior, sem push forçado.
       - name: Publicar dist/ na branch hostgator
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Commit em que o cPanel parou em 11/11/2026, quando a branch ainda era sobrescrita a cada deploy.
+          # Entra uma única vez como segundo pai para o cPanel voltar a avançar; depois a verificação não faz nada.
+          CPANEL_BASE: 09651282eed3b9a8238373a76c648bdf7ecc08ef
         run: |
           cp deploy/.cpanel.yml dist/.cpanel.yml
           cd dist
-          git checkout -q -b hostgator
+          REMOTE="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add -A
-          git commit -q -m "Deploy ${GITHUB_SHA::7} (cPanel)"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" hostgator
+          TREE=$(git write-tree)
+          PAIS=()
+          ATUAL=""
+          if git fetch -q "$REMOTE" hostgator; then
+            ATUAL=$(git rev-parse FETCH_HEAD)
+            PAIS+=(-p "$ATUAL")
+          fi
+          if git fetch -q "$REMOTE" "$CPANEL_BASE" && { [ -z "$ATUAL" ] || ! git merge-base --is-ancestor "$CPANEL_BASE" "$ATUAL"; }; then
+            PAIS+=(-p "$CPANEL_BASE")
+          fi
+          NOVO=$(git commit-tree "$TREE" "${PAIS[@]}" -m "Deploy ${GITHUB_SHA::7} (cPanel)")
+          git push -q "$REMOTE" "$NOVO:refs/heads/hostgator"
