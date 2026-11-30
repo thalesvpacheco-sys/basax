@@ -8,4 +8,6 @@ deployment:
   tasks:
     - export DEPLOYPATH=$HOME/basax-site/
     - /bin/mkdir -p $DEPLOYPATH
-    - /usr/bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' ./ $DEPLOYPATH
+    # --chmod fixa 755/644: sem ele o rsync copia a permissão 0700 da pasta do repositório para basax-site/
+    # e o site inteiro passa a responder 403 (aconteceu em 30/11/2026).
+    - /usr/bin/rsync -a --chmod=D755,F644 --exclude='.git' --exclude='.cpanel.yml' ./ $DEPLOYPATH
