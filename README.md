@@ -63,6 +63,10 @@ hPanel → **Avançado → Git** → mesmo repositório, branch `hostinger`, dir
 
 Para criar ou editar um serviço: altere `src/js/services.js` (`path`, `seoTitle`, `description` e o conteúdo). O build gera a página e atualiza o sitemap.
 
+- **Google Tag Manager**: contêiner `GTM-WCB9S6NS` no `<head>` (snippet oficial + função `gtag`) e o `noscript` logo depois do `<body>`, em `index.html` (e, por consequência, nas páginas de serviço), `public/404.html` e `public/politica-de-privacidade/index.html`. As tags (GA4, conversões) são configuradas no próprio GTM.
+- **Contato**: WhatsApp e telefone (62) 99902-6162 (`5562999026162`), em `index.html`, `src/js/main.js` (constante `WHATSAPP`), `public/404.html` e na política de privacidade.
+- Auditoria de SEO de 30/11/2026: `docs/SEO_AUDITORIA_2026-11-30.md`.
+
 Depois de publicar: cadastrar o domínio no **Google Search Console**, enviar `https://basaxengenharia.com.br/sitemap.xml` e atualizar o site no **Perfil da Empresa no Google** (hoje "Basa Engenharia").
 
 ### .htaccess
